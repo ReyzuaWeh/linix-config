@@ -8,6 +8,12 @@
     brave
     teams-for-linux
 
+    libpq
+    pkg-config
+    postgresql
+
+    gh
+
     openssl
     openssl.dev
     pkg-config

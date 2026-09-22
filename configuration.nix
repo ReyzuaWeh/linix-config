@@ -10,14 +10,19 @@
     "nix-command"
     "flakes"
   ];
+  hardware.graphics.enable = true;
   xdg.portal.enable = true;
+
+  xdg.portal.wlr.enable = true;
 
   xdg.portal.extraPortals = [
     pkgs.xdg-desktop-portal-gtk
+    # pkgs.xdg-desktop-portal-gnome
   ];
 
   xdg.portal.config.niri = {
     "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+    "org.freedesktop.impl.portal.Screencast" = "wlr";
   }; # xdg.portal.config.common."org.freedesktop.impl.portal.ScreenCast" = "wlr";
   xdg.portal.config.common.default = "gtk";
   networking.hostName = "linix-os"; # Define your hostname.
@@ -25,8 +30,9 @@
     "127.0.0.1" = [ "app.local" ];
   };
   environment.sessionVariables = {
-    XDG_CURRENT_DESKTOP = "niri";
+    XDG_CURRENT_DESKTOP = "sway";
     XDG_SESSION_TYPE = "wayland";
+    GSK_RENDERER = "ngl";
   };
   networking.firewall.allowedTCPPorts = [ 5002 ];
   networking.firewall.trustedInterfaces = [ "docker0" ];
