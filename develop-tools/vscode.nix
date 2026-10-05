@@ -2,24 +2,30 @@
   programs.vscode = {
     enable = true;
     defaultEditor = true;
-    extensions = with pkgs.vscode-extensions; [
-      # vue
-      vue.volar
-      # Python & Java
-      ms-python.python
-      ms-python.vscode-pylance
-      vscjava.vscode-java-pack
+    extensions =
+      (with pkgs.vscode-extensions; [
+        # asto
+        astro-build.astro-vscode
+        # alpine
 
-      # Web & Styling
-      bradlc.vscode-tailwindcss
-      samuelcolvin.jinjahtml
+        # vue
+        vue.volar
+        # Python & Java
+        ms-python.python
+        ms-python.vscode-pylance
+        vscjava.vscode-java-pack
 
-      # Tools & Git
-      adpyke.codesnap
-      github.vscode-pull-request-github
+        # Web & Styling
+        bradlc.vscode-tailwindcss
+        samuelcolvin.jinjahtml
 
-      # Nix
-      jnoortheen.nix-ide
-    ];
+        # Tools & Git
+        adpyke.codesnap
+        github.vscode-pull-request-github
+
+        # Nix
+        jnoortheen.nix-ide
+      ])
+      ++ (with pkgs.vscode-marketplace; [ danieledep.vscode-alpinejs-toolkit ]);
   };
 }

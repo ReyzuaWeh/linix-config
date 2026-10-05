@@ -8,9 +8,13 @@
     brave
     teams-for-linux
 
+    obs-studio
+    mpv
+
     libpq
     pkg-config
     postgresql
+    slurp
 
     gh
 

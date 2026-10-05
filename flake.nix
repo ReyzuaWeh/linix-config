@@ -5,8 +5,8 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     honkai-railway-grub-theme.url = "github:voidlhf/StarRailGrubThemes";
     # claude-shell.url = "path:/home/raj/Documents/flakes-claude";
-    nixvim = {
-      url = "github:nix-community/nixvim";
+    nix-vscode-extensions = {
+      url = "github:nix-community/nix-vscode-extensions";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager = {
@@ -21,7 +21,7 @@
       nixpkgs,
       honkai-railway-grub-theme,
       home-manager,
-      nixvim,
+      nix-vscode-extensions,
       ...
     }@inputs:
     let
@@ -32,9 +32,9 @@
       nixosConfigurations.linix-os = nixpkgs.lib.nixosSystem {
         inherit system;
         modules = [
+          { nixpkgs.overlays = [ nix-vscode-extensions.overlays.default ]; }
           ./configuration.nix
           home-manager.nixosModules.home-manager
-          nixvim.nixosModules.nixvim
         ];
         specialArgs = {
           inherit honkai-railway-grub-theme;

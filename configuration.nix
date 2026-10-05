@@ -3,6 +3,7 @@
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 {
   pkgs,
+  config,
   ...
 }:
 {
@@ -11,19 +12,29 @@
     "flakes"
   ];
   hardware.graphics.enable = true;
-  xdg.portal.enable = true;
-
-  xdg.portal.wlr.enable = true;
-
-  xdg.portal.extraPortals = [
-    pkgs.xdg-desktop-portal-gtk
-    # pkgs.xdg-desktop-portal-gnome
-  ];
-
-  xdg.portal.config.niri = {
-    "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
-    "org.freedesktop.impl.portal.Screencast" = "wlr";
-  }; # xdg.portal.config.common."org.freedesktop.impl.portal.ScreenCast" = "wlr";
+  services.greetd = {
+    enable = true;
+    settings.default_session = {
+      command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd niri-session";
+      user = "greeter";
+    };
+  };
+  xdg.portal = {
+    enable = true;
+    extraPortals = [
+      pkgs.xdg-desktop-portal-gnome
+      pkgs.xdg-desktop-portal-gtk
+    ];
+    config.niri = {
+      default = [
+        "gnome"
+        "gtk"
+      ];
+      "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+      "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
+    };
+  };
+  # xdg.portal.config.common."org.freedesktop.impl.portal.ScreenCast" = "wlr";
   xdg.portal.config.common.default = "gtk";
   networking.hostName = "linix-os"; # Define your hostname.
   networking.hosts = {
@@ -33,8 +44,12 @@
     XDG_CURRENT_DESKTOP = "sway";
     XDG_SESSION_TYPE = "wayland";
     GSK_RENDERER = "ngl";
+    NIXOS_OZONE_WL = "1";
   };
-  networking.firewall.allowedTCPPorts = [ 5002 ];
+  networking.firewall.allowedTCPPorts = [
+    5002
+    4747
+  ];
   networking.firewall.trustedInterfaces = [ "docker0" ];
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
   imports = [
@@ -49,6 +64,9 @@
     ./packages/dependencies.nix
     ./desktop/niri.nix
   ];
+  programs.droidcam.enable = true;
+  boot.extraModulePackages = [ config.boot.kernelPackages.v4l2loopback ];
+  boot.kernelModules = [ "v4l2loopback" ];
 
   home-manager = {
     useGlobalPkgs = true;
@@ -148,6 +166,7 @@
     ];
     packages = with pkgs; [
       #  thunderbird
+      python3
       netbeans
       jdk25
       opencode
