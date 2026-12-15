@@ -8,6 +8,8 @@
     brave
     teams-for-linux
 
+    jq
+
     obs-studio
     mpv
 
@@ -22,6 +24,8 @@
     openssl.dev
     pkg-config
     discord
+
+    zed-editor
 
     libreoffice
 

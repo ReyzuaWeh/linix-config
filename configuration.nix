@@ -19,6 +19,10 @@
       user = "greeter";
     };
   };
+  services.cron.enable = true;
+  networking.firewall = {
+    enable = true;
+  };
   xdg.portal = {
     enable = true;
     extraPortals = [
@@ -49,6 +53,9 @@
   networking.firewall.allowedTCPPorts = [
     5002
     4747
+    80
+    443
+    8000
   ];
   networking.firewall.trustedInterfaces = [ "docker0" ];
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -83,7 +90,10 @@
     enable = true;
   };
   programs.bash.enable = true;
-  programs.bash.interactiveShellInit = "export PROMPT_DIRTRIM=1";
+  programs.bash.interactiveShellInit = ''
+    export PROMPT_DIRTRIM=1
+    export PS1="\[\e[1;32m\][\w]\$ \[\e[0m\]"  
+  '';
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
