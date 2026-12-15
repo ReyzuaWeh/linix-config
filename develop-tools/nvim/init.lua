@@ -1,8 +1,0 @@
-require("design")
-require("language.conform")
-require("language.lsp")
-require("manage-helper.keymap")
-require("manage-helper.neo-tree")
-require("manage-helper.telescope")
-require("manage-helper.treesitter")
-require("vibe-code.ai-model")
